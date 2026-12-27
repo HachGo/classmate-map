@@ -451,7 +451,7 @@ function openPlan({ city = '', chat = null } = {}) {
   const how = el('select', { name: 'mode' }, el('option', { value: 'transit', textContent: '公交地铁' }), el('option', { value: 'driving', textContent: '驾车' }));
   const keyword = el('input', { name: 'keyword', maxLength: 20, placeholder: '不填就找餐厅' });
   const kinds = el('div', { className: 'chips' }, ...['火锅', '咖啡', 'KTV', '桌游', '羽毛球馆', '美术馆', '图书馆', '公园'].map((k) => button(k, () => { keyword.value = k; }, 'second')));
-  const go = el('button', { textContent: '找公平的见面点' });
+  const go = el('button', { textContent: '找大家都方便的地方' });
   const error = el('p', { className: 'error', role: 'alert' });
   const result = el('div');
   const form = el('form', {}, el('label', {}, '城市', el('input', { name: 'city', required: true, maxLength: 30, value: city })), starts, more,
@@ -469,7 +469,7 @@ function openPlan({ city = '', chat = null } = {}) {
       drawPlan(plan);
     } catch (err) { error.textContent = err.message; }
     go.disabled = false;
-    go.textContent = '找公平的见面点';
+    go.textContent = '找大家都方便的地方';
   };
   sheet('找地点', [el('p', { className: 'hint', textContent: '填写每个人的出发地，会选出让最远的人路程最短的地方。出发地不会被保存。' }), form, result],
     { back: chat ? () => openTalk(chat) : null, map: true });
@@ -629,7 +629,8 @@ function openPassword() {
 const DEMO = { login: 'demo', password: 'demo1234' };
 function openLogin() {
   const signIn = async (body) => { await api('login', body); await enter(); };
-  sheet('登录同学地图', [
+  sheet('同学地图', [
+    el('p', { className: 'hint', textContent: '看看朋友都在哪里，点开头像就能聊天。' }),
     memberForm([
       label('账号', { name: 'login', required: true, maxLength: 20, autocomplete: 'username', autocapitalize: 'none', spellcheck: false }),
       label('密码', { name: 'password', type: 'password', required: true, maxLength: 100, autocomplete: 'current-password' }),

@@ -1,6 +1,7 @@
 # Classmate Map (同学地图)
 
-- **Goal:** See where classmates live on a globe or map, open their profile, chat in private or in groups, ask an assistant to find a fair place for any activity, and see how each person gets there. V2 entry (form B) for 高德空间智能开发者大赛
+- **Goal:** A social app built on a map. See on a globe or map where your friends are, tap a face to open the profile and chat; when you want to meet, find a place and see the route without leaving the conversation. V2 entry (form B) for 高德空间智能开发者大赛
+- **Live:** https://map.godream.show (demo account `demo` / `demo1234`)
 - **Status:** active <!-- active / promoted / archived -->
 - **Deadline:** 2026-12-27 24:00 China time
 
