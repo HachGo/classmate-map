@@ -1,0 +1,27 @@
+# Runs beside other apps on the server: own network, own data, only port 443.
+name: classmate-map
+services:
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    command: node src/server.js
+    user: "1000:1000"
+    env_file: .env
+    environment: { HOST: 0.0.0.0, PORT: "5180", DB_FILE: /data/app.db, SECURE_COOKIE: "1", TRUST_PROXY: "1" }
+    volumes: ["./app:/app:ro", "./data:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 300m
+    cpus: 1
+    restart: unless-stopped
+    logging: { options: { max-size: 5m, max-file: "2" } }
+  caddy:
+    image: caddy:2.11.4-alpine
+    ports: ["443:443"]
+    environment: { SITE: "${SITE}", DOMAIN: "${DOMAIN}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    mem_limit: 128m
+    restart: unless-stopped
+    logging: { options: { max-size: 5m, max-file: "2" } }
+volumes: { caddy_data: {} }

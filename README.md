@@ -1,6 +1,6 @@
 # Classmate Map (同学地图)
 
-- **Goal:** See where classmates live on a globe or map, open their profile, chat, and find a fair place to meet. V2 entry (form B) for 高德空间智能开发者大赛
+- **Goal:** See where classmates live on a globe or map, open their profile, chat in private or in groups, ask an assistant to find a fair place for any activity, and see how each person gets there. V2 entry (form B) for 高德空间智能开发者大赛
 - **Status:** active <!-- active / promoted / archived -->
 - **Deadline:** 2026-12-27 24:00 China time
 
@@ -14,7 +14,15 @@ npm start              # http://127.0.0.1:5180
 npm test
 ```
 
-Without Amap keys the globe, profiles and chat work; the Amap map and meet-up search do not. Data is stored in `data/app.db`.
+Without Amap keys the globe, profiles and chat work; the Amap map and place search do not. Data is stored in `data/app.db`.
+
+The assistant (小图) uses any OpenAI-compatible model that supports tool calls; set the three `LLM_` values in `.env`. Without them it understands only a few simple sentence patterns. Everyone signs in with an account and password. The public demo account (`demo` / `demo1234`) opens a private copy of a sample class with 24 invented friends, three groups and some messages (`src/sample.js`); copies are deleted after 7 days. There is no password recovery.
+
+There are two themes, 星轨 and 柠檬信号; the round button on the map page or 我的 → 切换风格 switches between them.
+
+## Deploy
+
+`deploy/` holds a Docker Compose file and a Caddyfile. On the server, one folder needs `compose.yml`, `Caddyfile`, `app/` (this project's `package.json` and `src/`), an empty `data/` owned by user 1000, and `.env` with the keys plus `SITE=<public IP>` and `DOMAIN=<domain pointing to it>`. Then run `docker compose up -d`. Caddy gets the HTTPS certificate itself, which needs port 443 open to the internet.
 
 ## Result
 

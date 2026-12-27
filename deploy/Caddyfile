@@ -1,0 +1,26 @@
+{
+	auto_https disable_redirects
+	default_sni {$SITE}
+}
+(app) {
+	encode zstd gzip
+	reverse_proxy app:5180
+}
+# The bare IP address: Let's Encrypt only issues short-lived certificates for these.
+https://{$SITE} {
+	tls {
+		issuer acme {
+			profile shortlived
+			disable_http_challenge
+		}
+	}
+	import app
+}
+https://{$DOMAIN} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	import app
+}
