@@ -629,7 +629,7 @@ function openPassword() {
 const DEMO = { login: 'demo', password: 'demo1234' };
 function openLogin() {
   const signIn = async (body) => { await api('login', body); await enter(); };
-  sheet('同学地图', [
+  sheet('满天星 · 同学地图', [
     el('p', { className: 'hint', textContent: '看看朋友都在哪里，点开头像就能聊天。' }),
     memberForm([
       label('账号', { name: 'login', required: true, maxLength: 20, autocomplete: 'username', autocapitalize: 'none', spellcheck: false }),

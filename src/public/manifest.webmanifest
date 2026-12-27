@@ -1,1 +1,1 @@
-{ "name": "同学地图", "short_name": "同学地图", "start_url": "/", "display": "standalone", "background_color": "#07111d", "theme_color": "#07111d", "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }] }
+{ "name": "满天星 · 同学地图", "short_name": "满天星", "start_url": "/", "display": "standalone", "background_color": "#07111d", "theme_color": "#07111d", "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }] }
